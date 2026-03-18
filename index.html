@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>五十音ランダム生成</title>
+<style>
+body{
+  font-family:sans-serif;
+  text-align:center;
+  background:#111;
+  color:white;
+  margin-top:80px;
+}
+
+button{
+  padding:10px 20px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+input{
+  width:60px;
+  font-size:18px;
+  text-align:center;
+}
+
+#result{
+  font-size:48px;
+  margin-top:40px;
+  letter-spacing:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>五十音ランダム生成</h1>
+
+生成する文字数：
+<input type="number" id="count" value="3" min="1" max="50">
+
+<br><br>
+
+<button onclick="generate()">生成</button>
+
+<div id="result"></div>
+
+<script>
+
+const kana = [
+"あ","い","う","え","お",
+"か","き","く","け","こ",
+"さ","し","す","せ","そ",
+"た","ち","つ","て","と",
+"な","に","ぬ","ね","の",
+"は","ひ","ふ","へ","ほ",
+"ま","み","む","め","も",
+"や","ゆ","よ",
+"ら","り","る","れ","ろ",
+"わ","を","ん",
+
+"ぁ","ぃ","ぅ","ぇ","ぉ",
+"ゃ","ゅ","ょ","っ"
+];
+
+function generate(){
+
+  const count = Number(document.getElementById("count").value);
+  let result = "";
+
+  for(let i=0;i<count;i++){
+    const r = Math.floor(Math.random()*kana.length);
+    result += kana[r];
+  }
+
+  document.getElementById("result").textContent = result;
+}
+
+</script>
+
+</body>
+</html>
